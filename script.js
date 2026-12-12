@@ -1107,7 +1107,9 @@ function speakPage() {
   speaking = true;
   ttsBtn.classList.add("playing");
   ttsLabel.textContent = I18N[document.documentElement.lang]?.stop || "Stop";
-  speakWithSynthesis();
+  // Android's built-in speech engine often "plays" silently — go straight to streamed audio
+  if (/android/i.test(navigator.userAgent) || usedGoogleTts) speakWithGoogleTts();
+  else speakWithSynthesis();
 }
 
 let keepAlive = null;
