@@ -1,6 +1,6 @@
 // ===== Khakhu's Eye =====
 
-const WHATSAPP_NUMBER = "27603324141";
+const WHATSAPP_NUMBER = "27823066977";
 
 const EMAIL = "justinkhakhu9@gmail.com";
 
