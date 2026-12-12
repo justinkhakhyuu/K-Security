@@ -1076,12 +1076,14 @@ function pickVoice(lang) {
 }
 
 const ttsAudio = new Audio();
+let activeTtsPlayer = null;
 
 function stopSpeaking() {
   if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
   speechSynthesis.cancel();
   ttsAudio.pause();
   ttsAudio.currentTime = 0;
+  if (activeTtsPlayer) { activeTtsPlayer.pause(); activeTtsPlayer = null; }
   speaking = false;
   ttsBtn.classList.remove("playing");
   const dict = I18N[document.documentElement.lang];
@@ -1161,17 +1163,25 @@ function speakWithGoogleTts() {
   const chunks = (NARRATION.match(/[^.!?]+[.!?]*/g) || [NARRATION])
     .map((c) => c.trim())
     .filter(Boolean);
+  // preload every chunk at once so there's no pause between sentences
+  const players = chunks.map((c) => {
+    const a = new Audio();
+    a.preload = "auto";
+    a.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=gtx&q=${encodeURIComponent(c)}`;
+    return a;
+  });
   let i = 0;
   const next = () => {
-    if (!speaking || i >= chunks.length) { if (speaking) stopSpeaking(); return; }
-    ttsAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=gtx&q=${encodeURIComponent(chunks[i++])}`;
-    ttsAudio.play().catch(() => {
+    if (!speaking || i >= players.length) { if (speaking) stopSpeaking(); return; }
+    const a = players[i++];
+    activeTtsPlayer = a;
+    a.onended = next;
+    a.onerror = next;
+    a.play().catch(() => {
       stopSpeaking();
       ttsLabel.textContent = "Can't play audio — check connection";
     });
   };
-  ttsAudio.onended = next;
-  ttsAudio.onerror = () => { if (i < chunks.length) next(); else stopSpeaking(); };
   next();
 }
 
