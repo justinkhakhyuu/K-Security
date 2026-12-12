@@ -1076,10 +1076,9 @@ function pickVoice(lang) {
 }
 
 const ttsAudio = new Audio();
-ttsAudio.addEventListener("ended", () => speaking && stopSpeaking());
-ttsAudio.addEventListener("error", () => speaking && stopSpeaking());
 
 function stopSpeaking() {
+  if (keepAlive) { clearInterval(keepAlive); keepAlive = null; }
   speechSynthesis.cancel();
   ttsAudio.pause();
   ttsAudio.currentTime = 0;
@@ -1111,27 +1110,64 @@ function speakPage() {
   speakWithSynthesis();
 }
 
+let keepAlive = null;
+let usedGoogleTts = false;
+
 function speakWithSynthesis() {
   const voice = pickVoice("en") || voices[0];
-
-  // chunk by sentence-ish blocks so long text doesn't hit utterance limits
   const chunks = NARRATION.match(/[^.!?]+[.!?]*/g) || [NARRATION];
-  chunks.forEach((chunk) => {
+
+  // Android Chrome: resume() keep-alive stops the engine pausing mid-speech
+  speechSynthesis.resume();
+  keepAlive = setInterval(() => speechSynthesis.resume(), 5000);
+
+  let started = false;
+  let failed = false;
+  chunks.forEach((chunk, i) => {
     const u = new SpeechSynthesisUtterance(chunk.trim());
     u.lang = voice?.lang || "en";
     if (voice) u.voice = voice;
     u.rate = 1.0;
     u.pitch = 1.05;
+    if (i === 0) {
+      u.onstart = () => { started = true; };
+      u.onerror = () => { failed = true; };
+    }
     speechSynthesis.speak(u);
   });
+
+  // if the engine never starts (iPhone silent mode, missing voices, etc.),
+  // fall back to streamed audio
+  setTimeout(() => {
+    if (speaking && !started && !speechSynthesis.speaking && !speechSynthesis.pending) {
+      speechSynthesis.cancel();
+      if (!usedGoogleTts) speakWithGoogleTts();
+    }
+  }, 1500);
 
   // reset button when the queue finishes
   const check = setInterval(() => {
     if (!speechSynthesis.speaking && !speechSynthesis.pending) {
       clearInterval(check);
-      if (speaking) stopSpeaking();
+      if (speaking && started) stopSpeaking();
     }
   }, 500);
+}
+
+function speakWithGoogleTts() {
+  usedGoogleTts = true;
+  const chunks = (NARRATION.match(/[^.!?]+[.!?]*/g) || [NARRATION])
+    .map((c) => c.trim())
+    .filter(Boolean);
+  let i = 0;
+  const next = () => {
+    if (!speaking || i >= chunks.length) { if (speaking) stopSpeaking(); return; }
+    ttsAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(chunks[i++])}`;
+    ttsAudio.play().then(() => {}).catch(() => stopSpeaking());
+  };
+  ttsAudio.onended = next;
+  ttsAudio.onerror = () => { if (i < chunks.length) next(); else stopSpeaking(); };
+  next();
 }
 
 ttsBtn.addEventListener("click", () => {
