@@ -1164,8 +1164,11 @@ function speakWithGoogleTts() {
   let i = 0;
   const next = () => {
     if (!speaking || i >= chunks.length) { if (speaking) stopSpeaking(); return; }
-    ttsAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(chunks[i++])}`;
-    ttsAudio.play().then(() => {}).catch(() => stopSpeaking());
+    ttsAudio.src = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=gtx&q=${encodeURIComponent(chunks[i++])}`;
+    ttsAudio.play().catch(() => {
+      stopSpeaking();
+      ttsLabel.textContent = "Can't play audio — check connection";
+    });
   };
   ttsAudio.onended = next;
   ttsAudio.onerror = () => { if (i < chunks.length) next(); else stopSpeaking(); };
