@@ -1076,6 +1076,7 @@ function pickVoice(lang) {
 }
 
 const ttsAudio = new Audio();
+ttsAudio.preload = "auto";
 let activeTtsPlayer = null;
 
 function stopSpeaking() {
@@ -1109,9 +1110,13 @@ function speakPage() {
   speaking = true;
   ttsBtn.classList.add("playing");
   ttsLabel.textContent = I18N[document.documentElement.lang]?.stop || "Stop";
-  // Android's built-in speech engine often "plays" silently — go straight to streamed audio
-  if (/android/i.test(navigator.userAgent) || usedGoogleTts) speakWithGoogleTts();
-  else speakWithSynthesis();
+  // pre-recorded voice-over hosted with the site: instant, works on every phone
+  activeTtsPlayer = ttsAudio;
+  ttsAudio.onended = () => speaking && stopSpeaking();
+  ttsAudio.onerror = null;
+  if (!ttsAudio.src.endsWith("narration.mp3")) ttsAudio.src = "audio/narration.mp3";
+  ttsAudio.currentTime = 0;
+  ttsAudio.play().catch(() => speaking && speakWithSynthesis());
 }
 
 let keepAlive = null;
