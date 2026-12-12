@@ -1116,7 +1116,11 @@ function speakPage() {
   ttsAudio.onerror = null;
   if (!ttsAudio.src.endsWith("narration.mp3")) ttsAudio.src = "audio/narration.mp3";
   ttsAudio.currentTime = 0;
-  ttsAudio.play().catch(() => speaking && speakWithSynthesis());
+  ttsAudio.play().catch(() => {
+    if (!speaking) return;
+    stopSpeaking();
+    ttsLabel.textContent = "Can't play audio — check connection";
+  });
 }
 
 let keepAlive = null;
