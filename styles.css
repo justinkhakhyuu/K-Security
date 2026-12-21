@@ -877,3 +877,36 @@ img { max-width: 100%; }
   display: flex; justify-content: space-between; align-items: center;
   border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px;
 }
+
+
+/* ----- Split layout (login / register) ----- */
+.auth-split {
+  display: grid; grid-template-columns: 1.1fr 1fr; width: 100%; max-width: 940px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 2px 4px rgba(26,29,33,.05), 0 24px 60px rgba(26,29,33,.12);
+}
+.auth-split .auth-card { max-width: none; border: none; border-radius: 0; box-shadow: none; padding: 40px; gap: 16px; align-content: center; }
+.auth-split .auth-card h1 { font-size: 28px; letter-spacing: -0.02em; }
+.auth-split .btn { padding-block: 13px; }
+.auth-split .field input { transition: border-color .15s ease; }
+.auth-split .field input:hover { border-color: #a9a399; }
+.auth-forgot { justify-self: end; margin-top: -8px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.auth-forgot:hover { text-decoration: underline; }
+.auth-visual {
+  display: flex; align-items: flex-end; padding: 36px; color: #fff;
+  background:
+    linear-gradient(to top, rgba(9,35,24,.95) 0%, rgba(9,35,24,.7) 32%, rgba(9,35,24,0) 62%),
+    url("images/hero-app.jpg") 76% center / cover no-repeat;
+}
+.auth-visual-title { font: 700 28px/1.2 'Sora', sans-serif; letter-spacing: -0.02em; margin-bottom: 14px; text-wrap: balance; }
+.auth-visual ul { list-style: none; font-size: 14.5px; }
+.auth-visual li { padding: 3px 0 3px 24px; position: relative; }
+.auth-visual li::before { content: "\2713"; position: absolute; left: 0; font-weight: 700; color: var(--wa); }
+@media (max-width: 780px) {
+  .auth { padding: 90px 0 56px; }
+  .auth-split { grid-template-columns: 1fr; max-width: 440px; }
+  .auth-visual { min-height: 170px; padding: 20px 24px; background-position: center, 62% 35%; }
+  .auth-visual-title { font-size: 20px; margin: 0; }
+  .auth-visual ul { display: none; }
+  .auth-split .auth-card { padding: 28px 22px; }
+}
