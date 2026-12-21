@@ -944,3 +944,23 @@ img { max-width: 100%; }
 .dash-panel .acc-row + .acc-row { border-top: 1px solid var(--line); }
 .dash-panel .acc-row > :first-child { color: var(--muted); }
 .dash-panel strong { overflow-wrap: anywhere; }
+
+/* ----- Fit every phone (iOS / Android) ----- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* iOS Safari zooms the page when a focused field is under 16px */
+@media (pointer: coarse) { input, select, textarea, .field input, .field select, .lang-select { font-size: 16px !important; } }
+.lang-dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
+@media (max-width: 1180px) {
+  .site-header .nav { display: none; }
+  .site-header .menu-btn { display: flex; }
+}
+.menu-btn { flex: none; }
+@media (max-width: 560px) {
+  .header-inner { gap: 8px; }
+  .site-header .header-cta { display: none; }
+  .chip-name { display: none; }
+  .chip-btn { padding: 4px; }
+}
+@media (max-width: 480px) {
+  .header-inner:has(.lang-select) .brand-name { display: none; }
+}
