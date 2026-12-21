@@ -279,9 +279,12 @@ function buildQuote() {
     `- Camera: ${f.cam.value}`,
     `- Quantity: ${qty}`,
     `- For: ${f.place.value}`,
-    `- Area: ${f.area.value}`,
+    `- Area: ${[f.town.value.trim(), f.area.value].filter(Boolean).join(", ")}`,
+    `- When: ${f.when.value}`,
     `- Installation: ${f.install.checked ? "Yes please" : "No, just the camera(s)"}`,
   ];
+  const notes = f.notes.value.trim();
+  if (notes) lines.push(`- Notes: ${notes}`);
   return lines.join("\n");
 }
 function updateQuote() { quoteMsg.textContent = buildQuote(); }
@@ -300,6 +303,17 @@ quoteForm.addEventListener("submit", (e) => {
   window.open(waLink(buildQuote()), "_blank", "noopener");
 });
 updateQuote();
+
+document.getElementById("quote-copy").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText(buildQuote());
+  } catch {
+    return; // clipboard blocked; the preview text can still be selected by hand
+  }
+  btn.textContent = t("q_copied", "Copied!");
+  setTimeout(() => (btn.textContent = t("q_copy", "Copy message")), 2000);
+});
 
 // ===== Area coverage search (OpenStreetMap / Photon) =====
 const COVERED = ["Limpopo", "Gauteng"];
@@ -492,6 +506,19 @@ faqItems.forEach((d) =>
 // NOTE: ve/zu/st/ts are machine-assisted translations — have a native speaker review them.
 const I18N = {
   ve: {
+    q_when: "Ni i ṱoḓa lini?",
+    w_asap: "Nga u ṱavhanya",
+    w_month: "Hu saathu fhela ṅwedzi",
+    w_look: "Ndi khou sedza mitengo fhedzi",
+    pl_home: "Haya",
+    pl_biz: "Bindu / vhengele",
+    pl_farm: "Bulasi / tshiṱangadzime",
+    pl_site: "Fhethu hu fhaṱiwaho",
+    q_details: "Zwidodombedzwa zwaṋu",
+    q_town: "Ḓorobo kana muvhundu",
+    q_notes: "Hu na zwiṅwe?",
+    q_copy: "Kopani mulaedza",
+    q_copied: "Wo kopiwa!",
     listen: "Thetshelesa",
     stop: "Imisani",
     skip: "Uya kha zwi re ngomu",
@@ -662,6 +689,19 @@ const I18N = {
     box_e5: "Bugu ya ndaela",
   },
   zu: {
+    q_when: "Uyidinga nini?",
+    w_asap: "Ngokushesha",
+    w_month: "Zingakapheli izinsuku ezingu-30",
+    w_look: "Ngibuka amanani nje",
+    pl_home: "Ikhaya",
+    pl_biz: "Ibhizinisi / isitolo",
+    pl_farm: "Ipulazi / isiqephu",
+    pl_site: "Indawo yokwakha",
+    q_details: "Imininingwane yakho",
+    q_town: "Idolobha noma isigodi",
+    q_notes: "Kukhona okunye?",
+    q_copy: "Kopisha umlayezo",
+    q_copied: "Kukopishiwe!",
     listen: "Lalela",
     stop: "Yima",
     skip: "Yeqa uye okuqukethwe",
@@ -832,6 +872,19 @@ const I18N = {
     box_e5: "Incwadi yemiyalelo",
   },
   st: {
+    q_when: "O e hloka neng?",
+    w_asap: "Kapele kamoo ho kgonehang",
+    w_month: "Pele kgwedi e fela",
+    w_look: "Ke sheba ditheko feela",
+    pl_home: "Lapeng",
+    pl_biz: "Kgwebo / lebenkele",
+    pl_farm: "Polasi / setsha",
+    pl_site: "Sebaka sa kaho",
+    q_details: "Dintlha tsa hao",
+    q_town: "Toropo kapa motse",
+    q_notes: "Ho na le ho hong?",
+    q_copy: "Kopitsa molaetsa",
+    q_copied: "E kopitsitswe!",
     listen: "Mamela",
     stop: "Ema",
     skip: "Tlola ho dikahare",
@@ -1002,6 +1055,19 @@ const I18N = {
     box_e5: "Buka ya ditaelo",
   },
   ts: {
+    q_when: "U yi lava rini?",
+    w_asap: "Hi ku hatlisa",
+    w_month: "Ku nga si hela n’hweti",
+    w_look: "Ndzi languta minxavo ntsena",
+    pl_home: "Kaya",
+    pl_biz: "Bindzu / xitolo",
+    pl_farm: "Purasi / xitandi",
+    pl_site: "Ndhawu yo aka",
+    q_details: "Vuxokoxoko bya wena",
+    q_town: "Doroba kumbe muganga",
+    q_notes: "Ku na swin’wana?",
+    q_copy: "Kopa rungula",
+    q_copied: "Swi kopiwile!",
     listen: "Yingisela",
     stop: "Yima",
     skip: "Tlulela eka leswi nga endzeni",

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -358,16 +358,16 @@
 
         <form class="quote-card reveal" id="quote-form">
           <fieldset>
-            <legend data-i18n="q_type">Camera type</legend>
-            <div class="seg">
-              <label><input type="radio" name="cam" value="Solar Powered Camera" checked><span data-i18n="cmp_solar">Solar</span></label>
-              <label><input type="radio" name="cam" value="Electric Powered Camera"><span data-i18n="cmp_elec">Electric</span></label>
-              <label><input type="radio" name="cam" value="Not sure yet - please advise"><span data-i18n="q_notsure">Not sure</span></label>
+            <legend><i>1</i><span data-i18n="q_type">Camera type</span></legend>
+            <div class="q-cams">
+              <label><input type="radio" name="cam" value="Solar Powered Camera" checked><span><img src="images/solar-camera.jpg" alt="" loading="lazy"><em data-i18n="cmp_solar">Solar</em></span></label>
+              <label><input type="radio" name="cam" value="Electric Powered Camera"><span><img src="images/electric-camera.jpg" alt="" loading="lazy"><em data-i18n="cmp_elec">Electric</em></span></label>
+              <label><input type="radio" name="cam" value="Not sure yet - please advise"><span><b aria-hidden="true">?</b><em data-i18n="q_notsure">Not sure</em></span></label>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend data-i18n="q_qty">How many cameras?</legend>
+            <legend><i>2</i><span data-i18n="q_qty">How many cameras?</span></legend>
             <div class="stepper">
               <button type="button" data-step="-1" aria-label="Fewer">&minus;</button>
               <output id="qty">1</output>
@@ -375,33 +375,52 @@
             </div>
           </fieldset>
 
-          <label class="field">
-            <span data-i18n="q_area">Your area</span>
-            <select name="area">
-              <option>Limpopo</option>
-              <option>Gauteng</option>
-              <option>Other (please specify)</option>
-            </select>
-          </label>
+          <fieldset>
+            <legend><i>3</i><span data-i18n="q_place">What do you want to protect?</span></legend>
+            <div class="q-pills">
+              <label><input type="radio" name="place" value="Home" checked><span data-i18n="pl_home">Home</span></label>
+              <label><input type="radio" name="place" value="Business / shop"><span data-i18n="pl_biz">Business / shop</span></label>
+              <label><input type="radio" name="place" value="Farm / plot"><span data-i18n="pl_farm">Farm / plot</span></label>
+              <label><input type="radio" name="place" value="Construction site"><span data-i18n="pl_site">Construction site</span></label>
+            </div>
+          </fieldset>
 
-          <label class="field">
-            <span data-i18n="q_place">What do you want to protect?</span>
-            <select name="place">
-              <option>Home</option>
-              <option>Business / shop</option>
-              <option>Farm / plot</option>
-              <option>Construction site</option>
-            </select>
-          </label>
+          <fieldset>
+            <legend><i>4</i><span data-i18n="q_when">When do you need it?</span></legend>
+            <div class="q-pills">
+              <label><input type="radio" name="when" value="As soon as possible" checked><span data-i18n="w_asap">As soon as possible</span></label>
+              <label><input type="radio" name="when" value="Within a month"><span data-i18n="w_month">Within a month</span></label>
+              <label><input type="radio" name="when" value="Just checking prices"><span data-i18n="w_look">Just checking prices</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-details">
+            <legend><i>5</i><span data-i18n="q_details">Your details</span></legend>
+            <label class="field">
+              <span data-i18n="q_area">Your area</span>
+              <select name="area">
+                <option>Limpopo</option>
+                <option>Gauteng</option>
+                <option>Other (please specify)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span><b data-i18n="q_town">Town or village</b> <em data-i18n="optional">(optional)</em></span>
+              <input type="text" name="town" autocomplete="address-level2" maxlength="60">
+            </label>
+            <label class="field q-wide">
+              <span><b data-i18n="q_name">Your name</b> <em data-i18n="optional">(optional)</em></span>
+              <input type="text" name="name" autocomplete="name" placeholder="e.g. Thabo" maxlength="60">
+            </label>
+            <label class="field q-wide">
+              <span><b data-i18n="q_notes">Anything else?</b> <em data-i18n="optional">(optional)</em></span>
+              <textarea name="notes" rows="2" maxlength="300"></textarea>
+            </label>
+          </fieldset>
 
           <label class="check">
             <input type="checkbox" name="install" checked>
             <span data-i18n="q_install">I want it installed for me</span>
-          </label>
-
-          <label class="field">
-            <span><b data-i18n="q_name">Your name</b> <em data-i18n="optional">(optional)</em></span>
-            <input type="text" name="name" autocomplete="name" placeholder="e.g. Thabo">
           </label>
 
           <div class="quote-preview">
@@ -409,9 +428,12 @@
             <p id="quote-msg"></p>
           </div>
 
-          <button type="submit" class="btn btn-wa btn-large">
-            <svg class="icon"><use href="#icon-wa"/></svg><span data-i18n="q_send">Send on WhatsApp</span>
-          </button>
+          <div class="q-actions">
+            <button type="submit" class="btn btn-wa btn-large">
+              <svg class="icon"><use href="#icon-wa"/></svg><span data-i18n="q_send">Send on WhatsApp</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="quote-copy" data-i18n="q_copy">Copy message</button>
+          </div>
         </form>
       </div>
     </section>
@@ -538,7 +560,7 @@
     <svg class="icon"><use href="#icon-wa"/></svg>
   </a>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
   <dialog class="lang-dialog" id="lang-dialog" aria-labelledby="lang-dialog-title">
     <h2 id="lang-dialog-title">Choose your language</h2>
     <p>Nangani luambo &middot; Khetha ulimi &middot; Kgetha puo &middot; Hlawula ririmi</p>

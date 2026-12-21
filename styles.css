@@ -996,3 +996,30 @@ img.brand-mark { width: 36px; height: 36px; border-radius: 50%; object-fit: cove
   .header-inner:has(.lang-select) .menu-btn { display: flex; }
 }
 .chip-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ----- Request builder ----- */
+.quote-card { gap: 24px; min-width: 0; }
+.quote-card fieldset { min-width: 0; }
+.quote-card legend { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink); margin-bottom: 12px; }
+.quote-card legend i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 700 12px 'Sora', sans-serif; }
+.q-cams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.q-cams label, .q-pills label { position: relative; cursor: pointer; }
+.q-cams input, .q-pills input { position: absolute; opacity: 0; pointer-events: none; }
+.q-cams span, .q-pills span { border: 1.5px solid #d6d2c9; background: var(--surface); transition: border-color .15s ease, background .15s ease; }
+.q-cams span { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; text-align: center; }
+.q-cams img, .q-cams b { width: 100%; height: 72px; object-fit: cover; }
+.q-cams b { display: grid; place-items: center; background: #efede7; font: 700 28px 'Sora', sans-serif; color: var(--muted); }
+.q-cams em { font-style: normal; font-weight: 600; font-size: 13.5px; padding: 8px 4px; overflow-wrap: anywhere; }
+.q-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-pills span { display: block; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.q-cams input:checked + span, .q-pills input:checked + span { border-color: var(--accent); background: #e9f3ee; box-shadow: inset 0 0 0 1px var(--accent); }
+.q-cams input:focus-visible + span, .q-pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.q-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+.q-details legend { float: left; width: 100%; margin-bottom: 0; }
+.q-details legend, .q-wide { grid-column: 1 / -1; }
+.field textarea { width: 100%; font: 15px 'Inter', sans-serif; padding: 12px 14px; border: 1px solid #d6d2c9; border-radius: 10px; background: var(--surface); color: var(--ink); resize: vertical; }
+.field textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.quote-preview p { overflow-wrap: anywhere; }
+.q-actions { display: grid; gap: 10px; }
+@media (max-width: 420px) { .q-details { grid-template-columns: 1fr; } .q-cams img, .q-cams b { height: 56px; } }
+@media (pointer: coarse) { .field textarea { font-size: 16px; } }
