@@ -984,3 +984,15 @@ img.brand-mark { width: 36px; height: 36px; border-radius: 50%; object-fit: cove
 .auth-page .auth-split { border-color: rgba(255,255,255,.25); box-shadow: 0 30px 80px rgba(3,20,15,.45); }
 .auth-page .site-footer { background: #0c2a20; border-color: transparent; }
 .auth-page .site-footer, .auth-page .site-footer a, .auth-page .footer-brand, .auth-page .footer-note { color: #e8f1ec; }
+
+/* Main page header: its own wider row so longer languages have room to breathe */
+.header-inner:has(.lang-select) { max-width: 1320px; }
+@media (min-width: 1181px) {
+  .header-inner:has(.lang-select) { gap: 22px; }
+  .header-inner:has(.lang-select) .nav { gap: 24px; margin-right: 8px; }
+}
+@media (max-width: 1279px) {
+  .header-inner:has(.lang-select) .nav { display: none; }
+  .header-inner:has(.lang-select) .menu-btn { display: flex; }
+}
+.chip-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
