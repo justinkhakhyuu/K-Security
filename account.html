@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My account &mdash; Khakhu's Eye</title>
+  <title>My dashboard &mdash; Khakhu's Eye</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1f6f4a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f6f4a'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -56,24 +56,45 @@
     </nav>
   </header>
 
-  <main id="auth" class="auth">
-    <section class="container auth-inner">
-      <div class="auth-card" id="account-card" hidden>
-        <div class="acc-head">
-          <span class="acc-avatar"></span>
+  <main id="auth" class="dash">
+    <div class="container" id="account-card" hidden>
+      <section class="dash-hero">
+        <span class="acc-avatar"></span>
+        <div class="dash-hello">
+          <p>Welcome back</p>
           <h1 data-acc="name">…</h1>
-          <p class="auth-sub" data-acc="email">…</p>
         </div>
+        <button class="btn btn-light" data-signout type="button">Log out</button>
+      </section>
 
-        <div class="acc-row">
-          <span class="field"><span>Member since</span></span>
-          <strong data-acc="since">…</strong>
-        </div>
-
-        <a class="btn btn-ghost" href="home.html">Back to site</a>
-        <button class="btn" data-signout type="button">Log out</button>
+      <h2 class="dash-title">Quick actions</h2>
+      <div class="dash-actions">
+        <a class="dash-tile" href="home.html#products">
+          <strong>Browse cameras</strong><span>Solar and electric models</span>
+        </a>
+        <a class="dash-tile" href="home.html#quote">
+          <strong>Get a quote</strong><span>Build your request and send it on WhatsApp</span>
+        </a>
+        <a class="dash-tile" href="https://wa.me/27823066977" target="_blank" rel="noopener">
+          <strong>WhatsApp support</strong><span>082 306 6977</span>
+        </a>
       </div>
-    </section>
+
+      <h2 class="dash-title">Your account</h2>
+      <div class="dash-panel">
+        <div class="acc-row"><span>Email</span><strong data-acc="email">…</strong></div>
+        <div class="acc-row"><span>Member since</span><strong data-acc="since">…</strong></div>
+        <div class="acc-row">
+          <label for="dash-lang">Site language</label>
+          <select class="lang-select" id="dash-lang">
+            <option value="en">English</option>
+            <option value="ve">Tshivenda</option>
+            <option value="zu">isiZulu</option>
+            <option value="st">Sesotho</option>
+          </select>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -91,6 +112,11 @@
   </footer>
 
   <script>
+    // site language: applied by script.js on the home page
+    const dashLang = document.getElementById("dash-lang");
+    dashLang.value = localStorage.getItem("ks-lang") || "en";
+    dashLang.addEventListener("change", () => localStorage.setItem("ks-lang", dashLang.value));
+
     // mobile menu
     const menuBtn = document.getElementById("menu-btn");
     const mobileNav = document.getElementById("mobile-nav");
