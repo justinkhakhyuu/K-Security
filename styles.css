@@ -974,19 +974,13 @@ img.brand-mark { width: 36px; height: 36px; border-radius: 50%; object-fit: cove
   .header-inner:has(.lang-select) .nav { gap: 12px; }
 }
 
-/* ----- Eye photo behind the login / register pages ----- */
+/* ----- Dusk scene behind the login / register pages ----- */
 /* fixed layer rather than background-attachment, which iOS ignores */
-.auth-page { background: #140a07; }
+.auth-page { background: #0c2a20; }
 .auth-page::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background:
-    radial-gradient(ellipse at center, rgba(20,10,7,.25) 0%, rgba(20,10,7,.8) 100%),
-    url("images/eye-bg.jpg") center / cover no-repeat;
+  background: #0c2a20 url("images/auth-bg.svg") center bottom / cover no-repeat;
 }
-.auth-page .auth-split { border-color: rgba(255,255,255,.18); box-shadow: 0 30px 90px rgba(0,0,0,.55); }
-.auth-page .site-footer { background: rgba(20,10,7,.78); border-color: rgba(255,255,255,.12); }
-.auth-page .site-footer, .auth-page .site-footer a, .auth-page .footer-brand, .auth-page .footer-note { color: #f3ece8; }
-/* let the eye show through the card */
-.auth-page .auth-split { background: rgba(255,255,255,.84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.auth-page .auth-split .auth-card { background: transparent; }
-.auth-page .auth-sub, .auth-page .auth-alt, .auth-page .auth-divider, .auth-page .field > span { color: #3f454e; }
+.auth-page .auth-split { border-color: rgba(255,255,255,.25); box-shadow: 0 30px 80px rgba(3,20,15,.45); }
+.auth-page .site-footer { background: #0c2a20; border-color: transparent; }
+.auth-page .site-footer, .auth-page .site-footer a, .auth-page .footer-brand, .auth-page .footer-note { color: #e8f1ec; }
