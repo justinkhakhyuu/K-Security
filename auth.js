@@ -1,8 +1,7 @@
 /* ===== Khakhu's Eye — auth pages ===== */
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { auth, db } from "./firebase-init.js";
 import {
-  getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -11,29 +10,12 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
 import {
-  getFirestore,
   doc,
   setDoc,
   getDoc,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDT4POXTdBaTiuXGxGimceTFHHWE69OtMc",
-  authDomain: "khakhus-eye.firebaseapp.com",
-  projectId: "khakhus-eye",
-  storageBucket: "khakhus-eye.firebasestorage.app",
-  messagingSenderId: "257749037644",
-  appId: "1:257749037644:web:796d7531089b24b6d63ae9",
-  measurementId: "G-N56ZCFGZPM",
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-getAnalytics(app);
 
 const SETUP_MSG =
   "Sign-in isn't enabled yet — we're setting it up. Need help? WhatsApp us on 082 306 6977.";

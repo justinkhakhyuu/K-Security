@@ -830,3 +830,50 @@ img { max-width: 100%; }
   content: ""; flex: 1; height: 1px; background: var(--line);
 }
 .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+/* ===== User chip (logged-in header) ===== */
+.user-chip { position: relative; }
+.chip-btn {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 5px 14px 5px 6px; cursor: pointer;
+  font: 600 14px 'Inter', sans-serif; color: var(--ink);
+}
+.chip-btn:hover { border-color: #bdb8ad; }
+.chip-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; overflow: hidden; flex: none;
+}
+.chip-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.chip-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 8px; display: none; z-index: 60;
+}
+.user-chip.open .chip-menu { display: block; }
+.chip-email {
+  display: block; font-size: 12.5px; color: var(--muted);
+  padding: 6px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chip-menu a {
+  display: block; padding: 9px 10px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none;
+}
+.chip-menu a:hover { background: #f3f1ea; }
+
+/* ===== Account page ===== */
+.acc-head { text-align: center; display: grid; gap: 4px; justify-items: center; }
+.acc-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 700 30px 'Sora', sans-serif; overflow: hidden; margin-bottom: 8px;
+}
+.acc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.acc-row {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px;
+}

@@ -45,7 +45,7 @@
         <a href="#quote" data-i18n="nav_quote">Get a quote</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
-        <a href="index.html">Log in</a>
+        <a href="index.html" class="login-link">Log in</a>
       </nav>
       <select class="lang-select" id="lang" aria-label="Choose language">
         <option value="en" selected>English</option>
@@ -54,6 +54,17 @@
         <option value="st">Sesotho</option>
       </select>
       <a href="#contact" class="btn btn-small header-cta" data-i18n="enquire">Enquire</a>
+      <div class="user-chip" hidden>
+        <button class="chip-btn" type="button" aria-haspopup="true" aria-label="Account menu">
+          <span class="chip-avatar"></span>
+          <span class="chip-name"></span>
+        </button>
+        <div class="chip-menu">
+          <span class="chip-email"></span>
+          <a href="account.html">Profile</a>
+          <a href="#" data-signout>Log out</a>
+        </div>
+      </div>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
@@ -66,7 +77,9 @@
       <a href="#quote" data-i18n="nav_quote">Get a quote</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
-      <a href="index.html">Log in</a>
+      <a href="index.html" class="login-link">Log in</a>
+      <a href="account.html" class="user-chip" hidden>Profile</a>
+      <a href="#" data-signout class="user-chip" hidden>Log out</a>
     </nav>
     <div class="progress" id="progress"></div>
   </header>
@@ -525,5 +538,6 @@
   </a>
 
   <script src="script.js?v=5"></script>
+  <script type="module" src="guard.js"></script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My account &mdash; Khakhu's Eye</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f6f4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f6f4a'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#auth">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html#top">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Khakhu's Eye</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="home.html#products">Cameras</a>
+        <a href="home.html#how-it-works">How it works</a>
+        <a href="home.html#compare">Compare</a>
+        <a href="home.html#quote">Get a quote</a>
+        <a href="home.html#faq">FAQ</a>
+        <a href="home.html#contact">Contact</a>
+      </nav>
+      <div class="user-chip" hidden>
+        <button class="chip-btn" type="button" aria-haspopup="true" aria-label="Account menu">
+          <span class="chip-avatar"></span>
+          <span class="chip-name"></span>
+        </button>
+        <div class="chip-menu">
+          <span class="chip-email"></span>
+          <a href="account.html">Profile</a>
+          <a href="#" data-signout>Log out</a>
+        </div>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="home.html#products">Cameras</a>
+      <a href="home.html#compare">Compare</a>
+      <a href="home.html#how-it-works">How it works</a>
+      <a href="home.html#quote">Get a quote</a>
+      <a href="home.html#faq">FAQ</a>
+      <a href="home.html#contact">Contact</a>
+      <a href="#" data-signout>Log out</a>
+    </nav>
+  </header>
+
+  <main id="auth" class="auth">
+    <section class="container auth-inner">
+      <div class="auth-card" id="account-card" hidden>
+        <div class="acc-head">
+          <span class="acc-avatar"></span>
+          <h1 data-acc="name">…</h1>
+          <p class="auth-sub" data-acc="email">…</p>
+        </div>
+
+        <div class="acc-row">
+          <span class="field"><span>Member since</span></span>
+          <strong data-acc="since">…</strong>
+        </div>
+
+        <a class="btn btn-ghost" href="home.html">Back to site</a>
+        <button class="btn" data-signout type="button">Log out</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Khakhu's Eye</span>
+        <span class="footer-note">Security cameras, supplied and installed across Limpopo &amp; Gauteng.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/27823066977" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:+27823066977">082 306 6977</a>
+        <span>&copy; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // mobile menu
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn?.addEventListener("click", () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+  </script>
+  <script type="module" src="guard.js"></script>
+</body>
+</html>
