@@ -1023,3 +1023,10 @@ img.brand-mark { width: 36px; height: 36px; border-radius: 50%; object-fit: cove
 .q-actions { display: grid; gap: 10px; }
 @media (max-width: 420px) { .q-details { grid-template-columns: 1fr; } .q-cams img, .q-cams b { height: 56px; } }
 @media (pointer: coarse) { .field textarea { font-size: 16px; } }
+
+/* Request builder centred, intro above the form */
+.quote-inner { grid-template-columns: minmax(0, 640px); justify-content: center; gap: 28px; }
+.quote-inner > div:first-child { text-align: center; }
+.quote-inner .section-lead { margin-inline: auto; }
+.quote-points { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; }
+.quote-points li { text-align: left; }
