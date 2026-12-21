@@ -14,14 +14,13 @@ DONE
 - "Build your request" form upgraded and centred: photo cards, tap buttons,
   timing, town, notes, copy message button
 - Translations checked with Google Translate; major errors fixed
+- Site content is for logged-in users only; browse links removed from login/register
 
 STILL TO DO
 -----------
 - Native speakers to check Tshivenda, Xitsonga, isiZulu and Sesotho
   (Tshivenda and Xitsonga first)
 - Translate the login, register and My dashboard pages
-- Let visitors browse without logging in (the "Browse the site" link on the
-  login page currently sends them back to login)
 - Review the Firebase database settings
 - Add photos of real installations, customer comments and a price guide
 - Test on a real iPhone and Android phone: email sign-in, Google sign-in,
