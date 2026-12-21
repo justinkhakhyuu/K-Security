@@ -964,3 +964,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 480px) {
   .header-inner:has(.lang-select) .brand-name { display: none; }
 }
+
+img.brand-mark { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
