@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -538,6 +538,17 @@
   </a>
 
   <script src="script.js?v=5"></script>
-  <script type="module" src="guard.js"></script>
+  <dialog class="lang-dialog" id="lang-dialog" aria-labelledby="lang-dialog-title">
+    <h2 id="lang-dialog-title">Choose your language</h2>
+    <p>Nangani luambo &middot; Khetha ulimi &middot; Kgetha puo</p>
+    <div class="lang-options">
+      <button type="button" class="btn btn-ghost" data-lang="en">English</button>
+      <button type="button" class="btn btn-ghost" data-lang="ve" lang="ve">Tshivenda</button>
+      <button type="button" class="btn btn-ghost" data-lang="zu" lang="zu">isiZulu</button>
+      <button type="button" class="btn btn-ghost" data-lang="st" lang="st">Sesotho</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="guard.js?v=2"></script>
 </body>
 </html>

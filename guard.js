@@ -4,12 +4,37 @@ import { auth, db } from "./firebase-init.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+const LANG_CHOSEN_KEY = "ks-lang-chosen";
+
+// After each login the user must pick a language before using the site.
+function chooseLanguage(user) {
+  const dialog = document.getElementById("lang-dialog");
+  const select = document.getElementById("lang");
+  if (!dialog || !select || dialog.open) return;
+  const chosen = () => localStorage.getItem(LANG_CHOSEN_KEY) === user.uid;
+  if (chosen()) return;
+
+  dialog.addEventListener("cancel", (e) => e.preventDefault());
+  dialog.addEventListener("close", () => { if (!chosen()) dialog.showModal(); });
+  dialog.querySelectorAll("[data-lang]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      select.value = btn.dataset.lang;
+      select.dispatchEvent(new Event("change")); // script.js applies and saves it
+      localStorage.setItem(LANG_CHOSEN_KEY, user.uid);
+      dialog.close();
+    })
+  );
+  dialog.showModal();
+}
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
+    localStorage.removeItem(LANG_CHOSEN_KEY); // ask again at the next login
     location.replace("index.html");
     return;
   }
   document.querySelectorAll(".login-link").forEach((el) => (el.hidden = true));
+  chooseLanguage(user);
   renderChip(user);
   fillAccount(user);
 });

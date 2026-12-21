@@ -910,3 +910,13 @@ img { max-width: 100%; }
   .auth-visual ul { display: none; }
   .auth-split .auth-card { padding: 28px 22px; }
 }
+
+/* ----- Language chooser after login ----- */
+.lang-dialog {
+  margin: auto; width: min(380px, calc(100% - 32px)); padding: 28px 24px; text-align: center;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+.lang-dialog::backdrop { background: rgba(9,35,24,.75); }
+.lang-dialog h2 { font-size: 22px; margin-bottom: 6px; }
+.lang-dialog p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+.lang-options { display: grid; gap: 10px; }
